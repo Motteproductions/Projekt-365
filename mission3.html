@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>♡ Projekt 365 ♡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000000;
+            font-family: 'VT323', monospace;
+            margin: 0;
+            padding: 0;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        .screen {
+            background: #001100;
+            color: #00ff41;
+            width: 100%;
+            height: 100dvh;
+            padding: 20px;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 4px solid #003300;
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.5);
+            scrollbar-width: none;
+        }
+
+        .screen::-webkit-scrollbar { display: none; }
+
+        .screen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(transparent 0px, transparent 3px, rgba(0, 255, 65, 0.12) 3px, rgba(0, 255, 65, 0.12) 6px);
+            pointer-events: none;
+            z-index: 2;
+            animation: scan-move 8s linear infinite;
+        }
+
+        .screen::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.04);
+            pointer-events: none;
+            z-index: 3;
+            animation: flicker 0.15s infinite alternate;
+        }
+
+        @keyframes scan-move { 0% { background-position: 0 0; } 100% { background-position: 0 1200px; } }
+        @keyframes flicker { 0% { opacity: 0.94; } 100% { opacity: 1; } }
+
+        .content { 
+            position: relative; 
+            z-index: 10; 
+            padding-bottom: 200px;
+        }
+
+        .line {
+            margin-bottom: 8px;
+            opacity: 0;
+            font-size: 1.35em;
+            line-height: 1.35;
+            white-space: pre-wrap;
+        }
+
+        .big {
+            font-size: 2.2em !important;
+            margin: 18px 0;
+            line-height: 1.1;
+        }
+
+        .progress-container {
+            margin: 16px 0;
+            height: 22px;
+            background: #002200;
+            border: 2px solid #00ff41;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ff41, #00cc33);
+            box-shadow: 0 0 12px #00ff41;
+        }
+
+        .note {
+            border: 2px solid #00ff41;
+            padding: 18px;
+            margin: 25px 0;
+            background: rgba(0, 35, 0, 0.8);
+            font-size: 1.3em;
+            white-space: pre;
+        }
+
+        .button {
+            margin: 40px auto 30px;
+            display: block;
+            padding: 20px 25px;
+            font-size: 1.9em;
+            background: transparent;
+            color: #00ff41;
+            border: 4px solid #00ff41;
+            cursor: pointer;
+            text-align: center;
+            text-transform: uppercase;
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.6);
+            width: 90%;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div class="screen">
+        <div class="content" id="content"></div>
+    </div>
+
+    <script>
+        const content = document.getElementById('content');
+
+        function addLine(text, isBig = false) {
+            const line = document.createElement('div');
+            line.className = `line ${isBig ? 'big' : ''}`;
+            line.textContent = text;
+            content.appendChild(line);
+            setTimeout(() => {
+                line.style.opacity = '1';
+                content.scrollTop = content.scrollHeight;
+            }, 40);
+            return line;
+        }
+
+        function createProgress(label, duration, stopAt = 100) {
+            const wrapper = document.createElement('div');
+            wrapper.style.margin = '14px 0';
+            if (label) {
+                const lbl = document.createElement('div');
+                lbl.textContent = label;
+                wrapper.appendChild(lbl);
+            }
+            const container = document.createElement('div');
+            container.className = 'progress-container';
+            const bar = document.createElement('div');
+            bar.className = 'progress-bar';
+            container.appendChild(bar);
+            wrapper.appendChild(container);
+            content.appendChild(wrapper);
+
+            let p = 0;
+            const interval = setInterval(() => {
+                p += Math.random() * 9 + 6;
+                if (p >= stopAt) { p = stopAt; clearInterval(interval); }
+                bar.style.width = p + '%';
+            }, 70);
+            return new Promise(r => setTimeout(r, duration));
+        }
+
+        window.onload = async () => {
+            await new Promise(r => setTimeout(r, 800));
+
+            addLine("══════════════════════════════");
+            addLine("QR-SIGNAL EMPFANGEN.");
+            await new Promise(r => setTimeout(r, 700));
+            addLine("Bekanntes Störsignal erkannt.");
+            await new Promise(r => setTimeout(r, 700));
+            addLine("PURE EVIL.");
+            await new Promise(r => setTimeout(r, 1200));
+            addLine("...");
+            await new Promise(r => setTimeout(r, 1400));
+
+            addLine("MISSIONSPROTOKOLL");
+            await new Promise(r => setTimeout(r, 900));
+
+            addLine("Außeneinsatz.............. erfolgreich");
+            await new Promise(r => setTimeout(r, 600));
+            addLine("Orientierung.............. ausreichend");
+            await new Promise(r => setTimeout(r, 600));
+            addLine("Neugier................... weiterhin aktiv");
+            await new Promise(r => setTimeout(r, 600));
+            addLine("Belohnung................. noch gesichert");
+            await new Promise(r => setTimeout(r, 1100));
+
+            addLine("──────────────────────────────");
+            addLine("SYSTEMVERMERK");
+            await new Promise(r => setTimeout(r, 900));
+
+            addLine("Die Zielkoordinaten befinden sich");
+            addLine("nicht länger außerhalb.");
+            await new Promise(r => setTimeout(r, 900));
+
+            await createProgress("", 5200);
+
+            addLine("Externe Navigation");
+            addLine("nicht erforderlich.");
+            await new Promise(r => setTimeout(r, 900));
+            addLine("Interne Suche aktiviert.");
+            await new Promise(r => setTimeout(r, 1100));
+
+            const startBtn = document.createElement('button');
+            startBtn.className = 'button';
+            startBtn.textContent = '▶ MISSION STARTEN';
+            startBtn.onclick = startFinalMission;
+            content.appendChild(startBtn);
+        };
+
+        async function startFinalMission() {
+            document.querySelector('.button').remove();
+            await new Promise(r => setTimeout(r, 700));
+
+            addLine("Zielort wird verschlüsselt.");
+            await new Promise(r => setTimeout(r, 900));
+            addLine("...");
+            await new Promise(r => setTimeout(r, 1400));
+            addLine("KOORDINATEN NICHT VERFÜGBAR.");
+            addLine("RÄTSELMODUS AKTIVIERT.");
+            await new Promise(r => setTimeout(r, 1400));
+
+            await createProgress("Lokale Umgebung wird analysiert...", 5200);
+            await createProgress("Interne Suchparameter werden angepasst...", 5200);
+
+            addLine("══════════════════════════════");
+            addLine("MISSIONSRÄTSEL");
+            await new Promise(r => setTimeout(r, 900));
+            addLine("Wo Stroh");
+            addLine("und Flecken");
+            addLine("sich vereinen.");
+            await new Promise(r => setTimeout(r, 900));
+            addLine("Wo Motte");
+            addLine("und Pure Evil");
+            addLine("gern verweilen.");
+            await new Promise(r => setTimeout(r, 900));
+            addLine("Blicke tiefer.");
+            addLine("══════════════════════════════");
+
+            await new Promise(r => setTimeout(r, 1400));
+
+            const note = document.createElement('div');
+            note.className = 'note';
+            note.textContent = "┌──────────────────────────────┐\n│ SYSTEMNOTIZ 25               │\n│                              │\n│ MOTTE HAT ANGEKÜNDIGT,       │\n│ DIE SCHÄRFSTE CHILI          │\n│ ZU ZÜCHTEN.                  │\n│                              │\n│ PURE EVIL HAT GELACHT.       │\n│                              │\n│ AUSGANG OFFEN.               │\n└──────────────────────────────┘";
+            content.appendChild(note);
+
+            await new Promise(r => setTimeout(r, 1600));
+
+            addLine("──────────────────────────────");
+            addLine("ABSCHLUSS DER ÜBERTRAGUNG");
+            await new Promise(r => setTimeout(r, 900));
+            addLine("...");
+            await new Promise(r => setTimeout(r, 900));
+            addLine("Projektstatus:");
+            addLine("Weiterhin aktiv ❤️...");
+            await new Promise(r => setTimeout(r, 1100));
+
+            addLine("──────────────────────────────");
+            addLine("PROJECT 365");
+            await new Promise(r => setTimeout(r, 900));
+            addLine("Ein außergewöhnlicher Mensch");
+            addLine("verdient ein außergewöhnliches Geschenk.");
+            await new Promise(r => setTimeout(r, 1100));
+
+            addLine("──────────────────────────────");
+            addLine("© 2026");
+            addLine("MOTTE PRODUCTIONS");
+            addLine("Made with 🍷, Chaos");
+            addLine("und ganz viel Herz.");
+            await new Promise(r => setTimeout(r, 1100));
+
+            addLine("──────────────────────────────");
+            addLine("SYSTEM HERUNTERFAHREN...");
+            await new Promise(r => setTimeout(r, 1400));
+            addLine("...");
+            await new Promise(r => setTimeout(r, 1400));
+            addLine("Auf Wiedersehen,");
+            addLine("Pure Evil 😈");
+
+            const cursor = document.createElement('div');
+            cursor.textContent = "_";
+            cursor.style.animation = 'blink 0.7s step-end infinite';
+            content.appendChild(cursor);
+            content.scrollTop = content.scrollHeight;
+
+            // Bildschirm langsam schwarz
+            setTimeout(() => {
+                document.querySelector('.screen').style.transition = 'background 5s';
+                document.querySelector('.screen').style.background = '#000000';
+            }, 5000);
+        };
+    </script>
+</body>
+</html>
